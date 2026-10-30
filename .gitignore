@@ -1,0 +1,35 @@
+# Local tooling and generated output
+**/.gradle/
+**/build/
+**/.idea/
+**/.cxx/
+*.iml
+**/local.properties
+*.log
+*.hprof
+__pycache__/
+.DS_Store
+Thumbs.db
+# Signing material must never be committed, even in a private repository
+**/signing.properties
+*.jks
+*.keystore
+*.p12
+*.pfx
+.env
+.env.*
+# Signed binaries are attached to GitHub Releases, not stored in Git
+*.apk
+*.aab
+*.idsig
+/release/android/.staging-*/
+# Real music, device libraries and user backups do not belong in source control
+*.mp3
+*.wav
+*.flac
+*.m4a
+*.ogg
+*.peachbackup
+!test/fixtures/*.peachbackup
+library.json
+device.json
