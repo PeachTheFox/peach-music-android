@@ -4,8 +4,6 @@ A small, offline music player for local audio, with a dark peach/pink interface 
 
 **[Download Android 0.5.0](https://github.com/PeachTheFox/peach-music-android/releases/tag/v0.5.0)** · [All releases](https://github.com/PeachTheFox/peach-music-android/releases) · [User guide](docs/ANDROID.md) · [Build from source](android/README.md)
 
-This repository is private. Sign in with an account that has repository access to download its releases.
-
 ## Features
 
 - Read music directly from one or more selected folders, with manual scanning and no duplicate music storage. MP3 is the primary format; WAV, FLAC, M4A and other supported formats also work.
