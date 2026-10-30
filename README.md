@@ -1,6 +1,6 @@
 # Peach Music for Android
 
-A small, offline music player for local audio, with a dark peach/pink interface and portable library backups. Android 8.0 (API 26) or newer. No account, network connection or Internet permission is required by the app.
+A small, offline music player for local audio, with a dark peach/pink interface and portable library backups shared with [Peach Music for Windows](https://github.com/PeachTheFox/peach-music-windows). Android 8.0 (API 26) or newer. No account, network connection or Internet permission is required by the app.
 
 **[Download Android 0.5.0](https://github.com/PeachTheFox/peach-music-android/releases/tag/v0.5.0)** · [All releases](https://github.com/PeachTheFox/peach-music-android/releases) · [User guide](docs/ANDROID.md) · [Build from source](android/README.md)
 
