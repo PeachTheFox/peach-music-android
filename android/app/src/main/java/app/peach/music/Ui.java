@@ -15,7 +15,8 @@ import java.io.File;
 import java.util.concurrent.*;
 
 final class Ui {
-    static final int BG=Color.rgb(21,20,22),CARD=Color.rgb(35,32,36),RAISED=Color.rgb(47,40,46),TEXT=Color.rgb(247,239,241),MUTED=Color.rgb(167,153,162),PEACH=Color.rgb(247,173,153),PINK=Color.rgb(222,158,184);
+    static final int BG=Color.rgb(21,20,22),CARD=Color.rgb(35,32,36),RAISED=Color.rgb(47,40,46),TEXT=Color.rgb(247,239,241),MUTED=Color.rgb(167,153,162);
+    static int PEACH=Color.rgb(247,173,153),PINK=Color.rgb(222,158,184);
     static int dp(Context c,float n){return Math.round(n*c.getResources().getDisplayMetrics().density);}
     static GradientDrawable background(int color,int radius,Context c){GradientDrawable d=new GradientDrawable();d.setColor(color);d.setCornerRadius(dp(c,radius));return d;}
     static LinearLayout column(Context c){LinearLayout l=new LinearLayout(c);l.setOrientation(LinearLayout.VERTICAL);return l;}

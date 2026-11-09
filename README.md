@@ -2,7 +2,11 @@
 
 A small, offline music player for local audio, with a dark peach/pink interface and portable library backups shared with [Peach Music for Windows](https://github.com/PeachTheFox/peach-music-windows). Android 8.0 (API 26) or newer. No account, network connection or Internet permission is required by the app.
 
-**[Download Android 0.5.0](https://github.com/PeachTheFox/peach-music-android/releases/tag/v0.5.0)** · [All releases](https://github.com/PeachTheFox/peach-music-android/releases) · [User guide](docs/ANDROID.md) · [Build from source](android/README.md)
+**[Download Android 0.6.0](https://github.com/PeachTheFox/peach-music-android/releases/tag/v0.6.0)** · [All releases](https://github.com/PeachTheFox/peach-music-android/releases) · [User guide](docs/ANDROID.md) · [Build from source](android/README.md)
+
+## New in 0.6.0
+
+The full player shows the source playlist below NOW PLAYING. Settings includes an RGB accent-color picker with preview and reset, saved locally on the device.
 
 ## Features
 
@@ -35,6 +39,7 @@ Restore replaces library organization after validation and offers a local safety
 
 | Version | Main change |
 | --- | --- |
+| [0.6.0](https://github.com/PeachTheFox/peach-music-android/releases/tag/v0.6.0) | Playlist context and RGB accent colors |
 | [0.5.0](https://github.com/PeachTheFox/peach-music-android/releases/tag/v0.5.0) | Fresh shuffle on every off/on toggle |
 | [0.4.0](https://github.com/PeachTheFox/peach-music-android/releases/tag/v0.4.0) | Queue reflects and edits the actual shuffle order |
 | [0.3.0](https://github.com/PeachTheFox/peach-music-android/releases/tag/v0.3.0) | Playing indicators, playlist membership toggles, animations, file deletion |
