@@ -206,9 +206,69 @@ public final class Store {
         synchronized(this){write("device.json",local);}
         List<JSONObject> missing=new ArrayList<>();for(JSONObject t:objects(incoming.getJSONArray("tracks")))if(!available.contains(t.getString("id")))missing.add(t);return missing;
     }
-    synchronized File restore(JSONObject incoming,File stage,boolean safety) throws Exception {
-        JSONObject valid=BackupCodec.validate(incoming);File saved=safety?safetyBackup():null;
-        for(String name:BackupCodec.covers(valid))Files.copy(new File(stage,name).toPath(),new File(artwork,name).toPath(),java.nio.file.StandardCopyOption.REPLACE_EXISTING);
-        write("library.json",valid);lib=valid;startupError=null;context.getSharedPreferences("playback",0).edit().clear().commit();return saved;
+    record RestoreResult(File safetyBackup, int ignored) {}
+
+    RestoreResult restore(JSONObject incoming, File stage, boolean safety, boolean ignoreMissing) throws Exception {
+        JSONObject valid = BackupCodec.validate(incoming);
+        JSONObject checkedLocal = null;
+        int ignored = 0;
+        if (ignoreMissing) {
+            synchronized (this) {
+                checkedLocal = new JSONObject(local.toString());
+            }
+            Set<String> wanted = new HashSet<>();
+            for (JSONObject track : objects(valid.getJSONArray("tracks"))) wanted.add(track.getString("id"));
+            Set<String> available = new HashSet<>();
+            List<Audio> audio = new ArrayList<>();
+            Set<String> visitedUris = new HashSet<>();
+            for (JSONObject source : objects(checkedLocal.getJSONArray("sources"))) {
+                Uri tree = Uri.parse(source.getString("uri"));
+                walk(tree, DocumentsContract.getTreeDocumentId(tree), tree.toString(), audio, new HashSet<>(), 0);
+            }
+            JSONObject index = checkedLocal.getJSONObject("files");
+            for (Iterator<String> keys = index.keys(); keys.hasNext();) index.getJSONObject(keys.next()).put("available", false);
+            for (Audio file : audio) {
+                String uri = file.uri.toString();
+                if (!visitedUris.add(uri)) continue;
+                String id;
+                try (InputStream in = context.getContentResolver().openInputStream(file.uri)) {
+                    if (in == null) throw new IOException("Cannot check audio: " + file.name);
+                    id = BackupCodec.hash(in);
+                }
+                if (wanted.contains(id)) available.add(id);
+                index.put(uri, new JSONObject().put("id", id).put("root", file.root).put("name", file.name)
+                        .put("size", file.size).put("modified", file.modified).put("available", true));
+            }
+            JSONArray tracks = new JSONArray();
+            for (JSONObject track : objects(valid.getJSONArray("tracks"))) {
+                if (available.contains(track.getString("id"))) tracks.put(track);
+            }
+            ignored = wanted.size() - tracks.length();
+            valid.put("tracks", tracks);
+            for (JSONObject playlist : objects(valid.getJSONArray("playlists"))) {
+                JSONArray members = new JSONArray();
+                for (String id : strings(playlist.getJSONArray("trackIds"))) {
+                    if (available.contains(id)) members.put(id);
+                }
+                playlist.put("trackIds", members);
+            }
+            // Validation trims trackAddedAt to the remaining playlist members.
+            valid = BackupCodec.validate(valid);
+        }
+        synchronized (this) {
+            File saved = safety ? safetyBackup() : null;
+            for (String name : BackupCodec.covers(valid)) {
+                Files.copy(new File(stage, name).toPath(), new File(artwork, name).toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+            }
+            if (checkedLocal != null) {
+                write("device.json", checkedLocal);
+                local = checkedLocal;
+            }
+            write("library.json", valid);
+            lib = valid;
+            startupError = null;
+            context.getSharedPreferences("playback", 0).edit().clear().commit();
+            return new RestoreResult(saved, ignored);
+        }
     }
 }

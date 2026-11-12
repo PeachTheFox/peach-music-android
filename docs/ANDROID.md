@@ -2,15 +2,15 @@
 
 ## Install and start
 
-1. Copy the latest `Peach-Music-0.6.0-Android.apk` to your phone and open it. Allow installation from your file manager if Android asks. Install over your existing version to keep its library and folder permissions.
+1. Copy the latest `Peach-Music-0.7.0-Android.apk` to your phone and open it. Allow installation from your file manager if Android asks. Install over your existing version to keep its library and folder permissions.
 2. Copy your music into one or more folders on the phone. Peach reads these files directly and does not duplicate them.
 3. In Peach, open **Folders → Choose music folder**, select a folder and grant access. Repeat for other folders if needed.
 4. Tap **Scan now**. Choosing a folder and opening the app never initiate a scan automatically.
-5. To bring over your PC organization, export a `.peachbackup` from Windows, copy it to the phone, then choose **Settings → Restore backup**. You can also restore before scanning; missing tracks remain and reconnect on a later manual scan.
+5. To bring over your PC organization, export a `.peachbackup` from Windows, copy it to the phone, then choose **Settings → Restore backup**. Choose **Show as missing** to keep entries for later reconnection, or **Ignore missing files** to restore only tracks with matching audio in your selected music folders.
 
 Android 8.0 or later is required. The same APK supports ARM and x86 devices; it does not bundle native audio codecs. MP3, WAV, FLAC, M4A and other Media3/platform-supported audio formats are accepted.
 
-The 0.6.0 APK is **1.16 MB** (1,155,870 bytes). For comparison, Android 15's storage screen measured **3.06 MB for the installed 0.1.0 app**, or **3.54 MB including its small test library and cache**. Allow roughly **5–15 MB initially** on your phone; artwork, library metadata and local safety backups increase this over time. Music stays in your selected folders and is not duplicated. Installed size varies with the device and Android version.
+The 0.7.0 APK is **1.16 MB** (1,157,046 bytes). For comparison, Android 15's storage screen measured **3.06 MB for the installed 0.1.0 app**, or **3.54 MB including its small test library and cache**. Allow roughly **5–15 MB initially** on your phone; artwork, library metadata and local safety backups increase this over time. Music stays in your selected folders and is not duplicated. Installed size varies with the device and Android version.
 
 ## Library and playback
 
@@ -38,7 +38,7 @@ Use **Settings → Export backup** to choose an external destination. The format
 
 Android 0.2.0 and later export folder covers. Windows 0.3.0 preserves them in both directions, including artwork used only by a folder. Use Windows 0.3.0 or later for these transfers; old Windows 0.2.0 discards folder covers on restore.
 
-Restore validates the entire archive and verifies known local audio by SHA-256 before offering replacement. Missing audio is listed and retained. **Save a local backup first** is enabled by default; replacement is aborted if that safety backup cannot be created.
+Restore validates the entire archive and verifies known local audio by SHA-256 before offering replacement. **Show as missing** retains unmatched tracks for later reconnection. **Ignore missing files** checks your selected music folders and omits tracks without matching audio from the library and playlists. **Save a local backup first** is enabled by default. Restore stops if it cannot create the requested safety backup.
 
 Safety copies can be restored or saved externally through **Settings → Local safety backups**. They live in private app storage, so export any copies you want to keep before uninstalling. Uninstalling Peach does not delete music in your selected folders. The explicit **Delete from device and library** action does. Library backups cannot recover deleted audio.
 

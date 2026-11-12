@@ -450,9 +450,79 @@ public final class MainActivity extends ComponentActivity {
             return new Restore(incoming,stage,store.missing(incoming));
         }catch(Exception e){clearStage(stage);throw e;}
     }
-    void previewRestore(Uri uri){job("Checking backup…",()->prepareRestore(uri),r->{
-        LinearLayout box=Ui.column(this);Ui.padding(box,24,8);JSONObject incoming=r.library;TextView summary=Ui.text(this,incoming.optJSONArray("tracks").length()+" tracks · "+incoming.optJSONArray("playlists").length()+" playlists · "+incoming.optJSONArray("folders").length()+" folders\n\nThis replaces your current library organization. Music files stay where they are.\n\n"+r.missing.size()+" missing audio files",14,Ui.TEXT);box.addView(summary);if(!r.missing.isEmpty()){TextView missing=Ui.button(this,"View missing files",()->{StringBuilder s=new StringBuilder();for(JSONObject t:r.missing)s.append(t.optString("title")).append(" — ").append(t.optString("filename")).append("\n");message("Missing audio",s.toString());});box.addView(missing);}
-        CheckBox safety=new CheckBox(this);safety.setText("Save a local backup first");safety.setChecked(true);box.addView(safety);new AlertDialog.Builder(this).setTitle("Restore backup?").setView(box).setNegativeButton("Cancel",(d,w)->clearStage(r.stage)).setOnCancelListener(d->clearStage(r.stage)).setPositiveButton("Restore",(d,w)->{boolean makeSafety=safety.isChecked();job("Restoring…",()->{File saved=store.restore(r.library,r.stage,makeSafety);clearStage(r.stage);return saved;},saved->{playlistId=null;folderId=null;manual=false;if(player!=null){player.pause();player.clearMediaItems();JSONObject options=store.lib.optJSONObject("settings");player.setShuffleModeEnabled(options.optBoolean("shuffle"));player.setRepeatMode(switch(options.optString("repeat")){case "one"->Player.REPEAT_MODE_ONE;case "all"->Player.REPEAT_MODE_ALL;default->Player.REPEAT_MODE_OFF;});}renderContent();message("Backup restored",r.missing.size()+" missing tracks retained. Select their music folders and run Scan now to reconnect them."+(saved==null?"":"\n\nSafety copy is available in Settings → Local safety backups."));});}).show();});}
+    void previewRestore(Uri uri) {
+        job("Checking backup…", () -> prepareRestore(uri), r -> {
+            LinearLayout box = Ui.column(this);
+            Ui.padding(box, 24, 8);
+            JSONObject incoming = r.library;
+            box.addView(Ui.text(this, incoming.optJSONArray("tracks").length() + " tracks · "
+                    + incoming.optJSONArray("playlists").length() + " playlists · "
+                    + incoming.optJSONArray("folders").length() + " folders\n\n"
+                    + "This replaces your current library organization. Music files stay where they are.\n\n"
+                    + r.missing.size() + " unmatched tracks in your scanned library", 14, Ui.TEXT));
+            if (!r.missing.isEmpty()) {
+                box.addView(Ui.button(this, "View unmatched tracks", () -> {
+                    StringBuilder details = new StringBuilder();
+                    for (JSONObject track : r.missing) {
+                        details.append(track.optString("title")).append(" — ").append(track.optString("filename")).append('\n');
+                    }
+                    message("Unmatched tracks", details.toString());
+                }));
+            }
+            RadioGroup missingFiles = new RadioGroup(this);
+            RadioButton keep = new RadioButton(this);
+            keep.setId(View.generateViewId());
+            keep.setText("Show as missing");
+            missingFiles.addView(keep);
+            RadioButton ignore = new RadioButton(this);
+            ignore.setId(View.generateViewId());
+            ignore.setText("Ignore missing files");
+            missingFiles.addView(ignore);
+            missingFiles.check(keep.getId());
+            box.addView(missingFiles);
+            box.addView(Ui.text(this, "Ignore checks your selected music folders and leaves unmatched tracks out of the library, playlists and Favorites.", 13, Ui.MUTED));
+            CheckBox safety = new CheckBox(this);
+            safety.setText("Save a local backup first");
+            safety.setChecked(true);
+            box.addView(safety);
+            ScrollView scroll = new ScrollView(this);
+            scroll.addView(box);
+            new AlertDialog.Builder(this).setTitle("Restore backup?").setView(scroll)
+                    .setNegativeButton("Cancel", (dialog, button) -> clearStage(r.stage))
+                    .setOnCancelListener(dialog -> clearStage(r.stage))
+                    .setPositiveButton("Restore", (dialog, button) -> {
+                        boolean makeSafety = safety.isChecked();
+                        boolean ignoreMissing = missingFiles.getCheckedRadioButtonId() == ignore.getId();
+                        job("Restoring…", () -> {
+                            try {
+                                return store.restore(r.library, r.stage, makeSafety, ignoreMissing);
+                            } finally {
+                                clearStage(r.stage);
+                            }
+                        }, result -> {
+                            playlistId = null;
+                            folderId = null;
+                            manual = false;
+                            if (player != null) {
+                                player.pause();
+                                player.clearMediaItems();
+                                JSONObject options = store.lib.optJSONObject("settings");
+                                player.setShuffleModeEnabled(options.optBoolean("shuffle"));
+                                player.setRepeatMode(switch (options.optString("repeat")) {
+                                    case "one" -> Player.REPEAT_MODE_ONE;
+                                    case "all" -> Player.REPEAT_MODE_ALL;
+                                    default -> Player.REPEAT_MODE_OFF;
+                                });
+                            }
+                            renderContent();
+                            String status = ignoreMissing ? result.ignored() + " missing tracks ignored."
+                                    : r.missing.size() + " missing tracks retained. Select their music folders and run Scan now to reconnect them.";
+                            if (result.safetyBackup() != null) status += "\n\nSafety copy is available in Settings → Local safety backups.";
+                            message("Backup restored", status);
+                        });
+                    }).show();
+        });
+    }
     void clearStage(File stage){File[] files=stage.listFiles();if(files!=null)for(File f:files)if(f.isFile())f.delete();stage.delete();}
     void pickCover(String entity,String id){coverEntity=entity;coverId=id;getPreferences(0).edit().putString("coverEntity",entity).putString("coverId",id).apply();startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT).setType("image/*").addCategory(Intent.CATEGORY_OPENABLE),102);}
     void crop(Uri uri){job("Opening image…",()->{byte[] bytes;try(InputStream in=getContentResolver().openInputStream(uri)){ByteArrayOutputStream out=new ByteArrayOutputStream();BackupCodec.copy(in,out,20*1024*1024);bytes=out.toByteArray();}BitmapFactory.Options options=new BitmapFactory.Options();options.inJustDecodeBounds=true;BitmapFactory.decodeByteArray(bytes,0,bytes.length,options);options.inSampleSize=1;while(Math.max(options.outWidth,options.outHeight)/options.inSampleSize>2048)options.inSampleSize*=2;options.inJustDecodeBounds=false;Bitmap image=BitmapFactory.decodeByteArray(bytes,0,bytes.length,options);if(image==null)throw new IOException("Use a JPEG, PNG or WebP image");try{android.media.ExifInterface exif=new android.media.ExifInterface(new ByteArrayInputStream(bytes));int orientation=exif.getAttributeInt(android.media.ExifInterface.TAG_ORIENTATION,1);android.graphics.Matrix transform=new android.graphics.Matrix();switch(orientation){case 2->transform.setScale(-1,1);case 3->transform.setRotate(180);case 4->transform.setScale(1,-1);case 5->{transform.setRotate(90);transform.postScale(-1,1);}case 6->transform.setRotate(90);case 7->{transform.setRotate(270);transform.postScale(-1,1);}case 8->transform.setRotate(270);}if(!transform.isIdentity()){Bitmap oriented=Bitmap.createBitmap(image,0,0,image.getWidth(),image.getHeight(),transform,true);if(oriented!=image)image.recycle();image=oriented;}}catch(IOException ignored){}return image;},image->{int size=Math.min(getResources().getConfiguration().screenWidthDp-64,480);CropView crop=new CropView(this,image);LinearLayout box=Ui.column(this);box.setGravity(Gravity.CENTER);box.addView(crop,lp(size,size));TextView instruction=Ui.text(this,"Drag to position · Pinch to zoom",13,Ui.MUTED);Ui.padding(instruction,8,12);box.addView(instruction);new AlertDialog.Builder(this).setTitle("Crop cover").setView(box).setNegativeButton("Cancel",null).setPositiveButton("Save",(d,w)->{String entity=coverEntity==null?getPreferences(0).getString("coverEntity","track"):coverEntity;String id=coverId==null?getPreferences(0).getString("coverId",""):coverId;Bitmap cropped=crop.snapshot();job("Saving cover…",()->{try{ByteArrayOutputStream bytes=new ByteArrayOutputStream();cropped.compress(Bitmap.CompressFormat.PNG,100,bytes);return store.storeCover(bytes.toByteArray());}finally{cropped.recycle();}},name->{action(()->{JSONObject target=switch(entity){case "track"->store.track(id);case "folder"->Store.find(store.lib.optJSONArray("folders"),id);default->store.playlist(id);};if(target!=null)target.put("cover",name);});if(entity.equals("track"))refreshQueueMetadata(id);});}).show();});}

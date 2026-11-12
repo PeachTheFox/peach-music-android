@@ -2,11 +2,11 @@
 
 A small, offline music player for local audio, with a dark peach/pink interface and portable library backups shared with [Peach Music for Windows](https://github.com/PeachTheFox/peach-music-windows). Android 8.0 (API 26) or newer. No account, network connection or Internet permission is required by the app.
 
-**[Download Android 0.6.0](https://github.com/PeachTheFox/peach-music-android/releases/tag/v0.6.0)** · [All releases](https://github.com/PeachTheFox/peach-music-android/releases) · [User guide](docs/ANDROID.md) · [Build from source](android/README.md)
+**[Download Android 0.7.0](https://github.com/PeachTheFox/peach-music-android/releases/tag/v0.7.0)** · [All releases](https://github.com/PeachTheFox/peach-music-android/releases) · [User guide](docs/ANDROID.md) · [Build from source](android/README.md)
 
-## New in 0.6.0
+## New in 0.7.0
 
-The full player shows the source playlist below NOW PLAYING. Settings includes an RGB accent-color picker with preview and reset, saved locally on the device.
+When restoring a backup, choose **Show as missing** to keep entries or **Ignore missing files** to omit unmatched tracks from the library and playlists.
 
 ## Features
 
@@ -18,7 +18,7 @@ The full player shows the source playlist below NOW PLAYING. Settings includes a
 - A draggable queue that shows the actual shuffled order and supports duplicate track occurrences. Each off/on shuffle toggle creates a fresh order without interrupting the current track.
 - Background playback, media notifications and headset controls. Active playback continues after swiping the app out of Recents. Reopening reconnects to playback; after the service stops, saved playback state restores paused.
 - Add/remove playlists through a cover checklist. Confirmed Delete from device and library removes the audio itself as well as its library entries.
-- Cross-platform `.peachbackup` archives for library metadata, Favorites, playlist/folder order, sort preferences and covers. Missing tracks are retained and a local safety backup is offered before replacement.
+- Cross-platform `.peachbackup` archives for library metadata, Favorites, playlist/folder order, sort preferences and covers. Restore offers both missing-file options and a local safety backup.
 
 ## Install and start
 
@@ -33,12 +33,13 @@ The 0.5.0 APK is **1,155,178 bytes (about 1.16 MB)**. Allow roughly **5–15 MB*
 
 Audio is never embedded in a backup. Metadata edits do not rewrite audio tags. The Android playback queue, resume position and folder permissions are local device state, separate from portable library backups. Use Windows 0.3.0 or newer to preserve folder covers; Windows 0.4.0 supports all current shared library features.
 
-Restore replaces library organization after validation and offers a local safety copy first. Missing audio is listed and can reconnect on a later scan. Export important backups outside the app before uninstalling. Library backups cannot recover audio deleted with **Delete from device and library**.
+Restore replaces library organization after validation and offers a local safety copy first. Tracks kept with **Show as missing** can reconnect on a later scan. Export important backups outside the app before uninstalling. Library backups cannot recover audio deleted with **Delete from device and library**.
 
 ## Versions
 
 | Version | Main change |
 | --- | --- |
+| [0.7.0](https://github.com/PeachTheFox/peach-music-android/releases/tag/v0.7.0) | Choose how to handle missing files on restore |
 | [0.6.0](https://github.com/PeachTheFox/peach-music-android/releases/tag/v0.6.0) | Playlist context and RGB accent colors |
 | [0.5.0](https://github.com/PeachTheFox/peach-music-android/releases/tag/v0.5.0) | Fresh shuffle on every off/on toggle |
 | [0.4.0](https://github.com/PeachTheFox/peach-music-android/releases/tag/v0.4.0) | Queue reflects and edits the actual shuffle order |
