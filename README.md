@@ -1,39 +1,53 @@
-# Peach Music for Android
+<p align="center">
+  <img src="android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png" width="96" alt="">
+</p>
 
-A small, offline music player for local audio, with a dark peach/pink interface and portable library backups shared with [Peach Music for Windows](https://github.com/PeachTheFox/peach-music-windows). Android 8.0 (API 26) or newer. No account, network connection or Internet permission is required by the app.
+<h1 align="center">Peach Music for Android</h1>
 
-**[Download Android 0.7.0](https://github.com/PeachTheFox/peach-music-android/releases/tag/v0.7.0)** · [All releases](https://github.com/PeachTheFox/peach-music-android/releases) · [User guide](docs/ANDROID.md) · [Build from source](android/README.md)
+<p align="center">Play music straight from the folders you choose. No account or internet permission required.</p>
 
-## New in 0.7.0
+<p align="center">
+  <strong><a href="https://github.com/PeachTheFox/peach-music-android/releases/download/v0.7.0/Peach-Music-0.7.0-Android.apk">Download 0.7.0 · APK · 1.16 MB</a></strong><br>
+  Android 8.0+ (API 26)
+</p>
 
-When restoring a backup, choose **Show as missing** to keep entries or **Ignore missing files** to omit unmatched tracks from the library and playlists.
+<p align="center">
+  <a href="docs/ANDROID.md">User guide</a> ·
+  <a href="https://github.com/PeachTheFox/peach-music-android/releases/tag/v0.7.0">Release notes and checksums</a> ·
+  <a href="android/README.md">Build from source</a> ·
+  <a href="https://github.com/PeachTheFox/peach-music-windows">Get Peach for Windows</a>
+</p>
 
-## Features
+## Start listening
 
-- Read music directly from one or more selected folders, with manual scanning and no duplicate music storage. MP3 is the primary format; WAV, FLAC, M4A and other supported formats also work.
-- Tracks, Playlists and Folders tabs; search and sorting; Favorites with synchronized heart buttons.
-- Editable titles, artists and albums stored in the library. Custom track, playlist and folder covers with cropping and zoom.
-- Manual drag ordering for playlist tracks, playlists and folders, enabled with a reorder button.
-- Compact and full players with seek, previous/next, shuffle, repeat and playlist membership controls. Playing indicators and short UI transitions.
-- A draggable queue that shows the actual shuffled order and supports duplicate track occurrences. Each off/on shuffle toggle creates a fresh order without interrupting the current track.
-- Background playback, media notifications and headset controls. Active playback continues after swiping the app out of Recents. Reopening reconnects to playback; after the service stops, saved playback state restores paused.
-- Add/remove playlists through a cover checklist. Confirmed Delete from device and library removes the audio itself as well as its library entries.
-- Cross-platform `.peachbackup` archives for library metadata, Favorites, playlist/folder order, sort preferences and covers. Restore offers both missing-file options and a local safety backup.
+1. Open the downloaded APK. Allow installation from your file manager if Android asks. To update, install over your existing copy to keep your data.
+2. Open **Folders → Choose music folder** and grant access. Tap **Scan now**. Repeat for each folder you want to include.
+3. Pick a track. Playback continues in the background with notification and headset controls.
 
-## Install and start
+Peach reads files in place. **Delete from device and library** deletes the original audio after confirmation. Export a backup outside the app before uninstalling.
 
-1. Open the latest release, download its `.apk` asset and open it on your phone. Allow installation from your file manager if Android asks.
-2. Install over an existing version to retain its data; do not uninstall first.
-3. Put your music in a phone folder. In Peach, use **Folders → Choose music folder**, grant access, then tap **Scan now**. Repeat for more locations.
-4. To transfer organization from Windows, copy the exact same audio files and restore a `.peachbackup` through **Settings → Restore backup**. Paths and filenames may differ; tracks are matched by file-content SHA-256.
+## Make the library yours
 
-The 0.5.0 APK is **1,155,178 bytes (about 1.16 MB)**. Allow roughly **5–15 MB** initially when installed; artwork, library metadata and local backups add to this. Your music remains in its selected folders.
+| | What you can do |
+| --- | --- |
+| Library | Search tracks, mark Favorites and drag playlists and folders into order. |
+| Artwork | Crop covers for tracks, playlists and folders. Edit titles, artists and albums without changing audio tags. |
+| Playback | Switch between compact and full players, shuffle or repeat, and rearrange the queue in playback order. |
 
-## Backups and local data
+Start with MP3, WAV, FLAC or M4A. Other formats depend on your device.
 
-Audio is never embedded in a backup. Metadata edits do not rewrite audio tags. The Android playback queue, resume position and folder permissions are local device state, separate from portable library backups. Use Windows 0.3.0 or newer to preserve folder covers; Windows 0.4.0 supports all current shared library features.
+## Move between Android and Windows
 
-Restore replaces library organization after validation and offers a local safety copy first. Tracks kept with **Show as missing** can reconnect on a later scan. Export important backups outside the app before uninstalling. Library backups cannot recover audio deleted with **Delete from device and library**.
+Export a `.peachbackup` and copy your audio files separately. Scan or import the files on the other device, then restore the backup. Peach matches identical audio by file contents, even if names and paths change.
+
+Backups include metadata, artwork, Favorites, playlists, folder order and sorting preferences. **They contain no audio** and cannot recover deleted files. Keep them private. The queue and resume position stay on each device.
+
+Restore replaces your library organization. Save a safety copy first, then choose how to handle missing audio.
+
+- **Show as missing** keeps entries and playlist memberships so you can reconnect files later.
+- **Ignore missing files** leaves unmatched tracks out of the restored library and playlists.
+
+Use Windows 0.3.0 or later to preserve folder covers.
 
 ## Versions
 
