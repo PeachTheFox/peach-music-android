@@ -2,7 +2,7 @@
 
 ## Install and start
 
-1. Copy the latest `Peach-Music-0.7.0-Android.apk` to your phone and open it. Allow installation from your file manager if Android asks. Install over your existing version to keep its library and folder permissions.
+1. Copy the latest `Peach-Music-0.8.0-Android.apk` to your phone and open it. Allow installation from your file manager if Android asks. Install over your existing version to keep its library and folder permissions.
 2. Copy your music into one or more folders on the phone. Peach reads these files directly and does not duplicate them.
 3. In Peach, open **Folders → Choose music folder**, select a folder and grant access. Repeat for other folders if needed.
 4. Tap **Scan now**. Choosing a folder and opening the app never initiate a scan automatically.
@@ -10,7 +10,7 @@
 
 Android 8.0 or later is required. The same APK supports ARM and x86 devices; it does not bundle native audio codecs. MP3, WAV, FLAC, M4A and other Media3/platform-supported audio formats are accepted.
 
-The 0.7.0 APK is **1.16 MB** (1,157,046 bytes). For comparison, Android 15's storage screen measured **3.06 MB for the installed 0.1.0 app**, or **3.54 MB including its small test library and cache**. Allow roughly **5–15 MB initially** on your phone; artwork, library metadata and local safety backups increase this over time. Music stays in your selected folders and is not duplicated. Installed size varies with the device and Android version.
+The 0.8.0 APK is **1.16 MB** (1,157,194 bytes). For comparison, Android 15's storage screen measured **3.06 MB for the installed 0.1.0 app**, or **3.54 MB including its small test library and cache**. Allow roughly **5–15 MB initially** on your phone; artwork, library metadata and local safety backups increase this over time. Music stays in your selected folders and is not duplicated. Installed size varies with the device and Android version.
 
 ## Library and playback
 
@@ -51,3 +51,7 @@ Android 15 emulator testing covers the shipped release's playback and document-p
 ## Android 0.6.0
 
 The full player shows the source playlist below NOW PLAYING. Settings → Accent color provides RGB sliders, preview, Apply, Cancel and Reset. Accent preferences stay on this device.
+
+## Playlist search
+
+When you search inside a playlist and play a matching track, playback starts there and continues through the full playlist. The search still filters what you see. Search in Tracks still queues the matching tracks.

@@ -1,3 +1,6 @@
+# Android 0.8.0 verification
+
+All 19 JVM tests passed and lint reported zero errors. An Android 15 emulator test confirmed that selecting the only visible search result starts the full playlist at the selected track. The signed 0.8.0 APK installed over 0.7.0 using the same signing certificate.
 # Android 0.7.0 verification
 
 All 19 JVM tests passed and lint reported zero errors. The signed APK installed over 0.6.0 on the Android 15 emulator using the existing signing certificate. Restore checks through the system file picker confirmed both missing-file options in playlists and Favorites. Ignore matched audio copied into a selected folder before a manual scan, omitted a missing track and kept the order of the remaining tracks.

@@ -7,13 +7,13 @@
 <p align="center">Play music straight from the folders you choose. No account or internet permission required.</p>
 
 <p align="center">
-  <strong><a href="https://github.com/PeachTheFox/peach-music-android/releases/download/v0.7.0/Peach-Music-0.7.0-Android.apk">Download 0.7.0 · APK · 1.16 MB</a></strong><br>
+  <strong><a href="https://github.com/PeachTheFox/peach-music-android/releases/download/v0.8.0/Peach-Music-0.8.0-Android.apk">Download 0.8.0 · APK · 1.16 MB</a></strong><br>
   Android 8.0+ (API 26)
 </p>
 
 <p align="center">
   <a href="docs/ANDROID.md">User guide</a> ·
-  <a href="https://github.com/PeachTheFox/peach-music-android/releases/tag/v0.7.0">Release notes and checksums</a> ·
+  <a href="https://github.com/PeachTheFox/peach-music-android/releases/tag/v0.8.0">Release notes and checksums</a> ·
   <a href="android/README.md">Build from source</a> ·
   <a href="https://github.com/PeachTheFox/peach-music-windows">Get Peach for Windows</a>
 </p>
@@ -53,6 +53,7 @@ Use Windows 0.3.0 or later to preserve folder covers.
 
 | Version | Main change |
 | --- | --- |
+| [0.8.0](https://github.com/PeachTheFox/peach-music-android/releases/tag/v0.8.0) | Start the full playlist from a search result |
 | [0.7.0](https://github.com/PeachTheFox/peach-music-android/releases/tag/v0.7.0) | Choose how to handle missing files on restore |
 | [0.6.0](https://github.com/PeachTheFox/peach-music-android/releases/tag/v0.6.0) | Playlist context and RGB accent colors |
 | [0.5.0](https://github.com/PeachTheFox/peach-music-android/releases/tag/v0.5.0) | Fresh shuffle on every off/on toggle |

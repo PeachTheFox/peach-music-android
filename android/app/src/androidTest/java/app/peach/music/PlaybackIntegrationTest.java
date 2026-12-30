@@ -38,6 +38,38 @@ public class PlaybackIntegrationTest {
     }
     void le16(DataOutputStream o,int n)throws Exception{o.writeByte(n);o.writeByte(n>>>8);}void le32(DataOutputStream o,int n)throws Exception{le16(o,n);le16(o,n>>>16);}
     @After public void clean(){main(()->{if(controller!=null){controller.pause();controller.release();}if(activity!=null)activity.finish();});}
+    @Test public void playlistSearchStartsFullPlaylistAtChosenTrack() throws Exception {
+        JSONObject selected=store.lib.getJSONArray("tracks").getJSONObject(0);
+        String chosen=selected.getString("id");
+        JSONObject favorites=store.playlist("favorites");
+        String before="a".repeat(64), after="b".repeat(64);
+        for(String id:List.of(before,after)){
+            JSONObject track=new JSONObject(selected.toString()).put("id",id).put("title",id);
+            store.lib.getJSONArray("tracks").put(track);
+            String location=Uri.parse(store.uri(chosen)).buildUpon().appendQueryParameter("test",id).build().toString();
+            store.local.getJSONObject("files").put(location,new JSONObject().put("id",id).put("available",true));
+        }
+        List<String> expected=List.of(before,chosen,after);
+        favorites.put("trackIds",new JSONArray(expected)).put("sort","manual");
+        store.save();
+        main(()->{
+            activity.tab="Playlists";
+            activity.playlistId="favorites";
+            activity.search.setText("Playback test");
+        });
+        InstrumentationRegistry.getInstrumentation().waitForIdleSync();
+        main(()->{
+            assertEquals(1,activity.list.getAdapter().getItemCount());
+            activity.list.findViewHolderForAdapterPosition(0).itemView.performClick();
+        });
+        AtomicBoolean correct=new AtomicBoolean();
+        for(int i=0;i<50&&!correct.get();i++){
+            main(()->correct.set(expected.equals(QueueOrder.ids(controller))
+                && controller.getCurrentMediaItemIndex()==1));
+            if(!correct.get())Thread.sleep(100);
+        }
+        assertTrue("The full playlist should start at the matching track",correct.get());
+    }
     @Test public void seekPauseQueueAndServiceOutliveActivity() throws Exception {
         main(()->{controller.seekTo(10000);controller.setShuffleModeEnabled(true);controller.setRepeatMode(Player.REPEAT_MODE_ALL);});Thread.sleep(500);assertTrue(position()>=10000);
         context.startActivity(new Intent(context,MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));Thread.sleep(1200);
